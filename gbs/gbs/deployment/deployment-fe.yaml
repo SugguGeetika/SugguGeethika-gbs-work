@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gbs-rct-app-dep
+spec:
+  selector:
+    matchLabels:
+      app: gbs-rct-app
+  replicas: 2
+  template:
+    metadata:
+      labels:
+        app: gbs-rct-app
+    spec:
+      containers:
+        - name: gbs-rct-app
+          image: suggugeetika/gbs-rct-app:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5173
